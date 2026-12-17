@@ -1,4 +1,3 @@
-import os
 from typing import Dict, Any
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
@@ -29,7 +28,7 @@ def list_available_tables():
 
 @router.get("/{table_name}")
 def download_table(table_name: str):
-    clean_name = table_name.replace(".csv", "")
+    clean_name = table_name.removesuffix(".csv")
     if clean_name not in ALLOWED_TABLES:
         raise HTTPException(
             status_code=400,
